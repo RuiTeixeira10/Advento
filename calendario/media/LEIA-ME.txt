@@ -1,0 +1,3 @@
+Põe aqui as fotos e vídeos do calendário.
+Os nomes têm de ser iguais aos que escreveres no ficheiro conteudo.js
+(por exemplo: dia-04.jpg, dia-09.mp4).
