@@ -211,8 +211,10 @@
   }
 
   function spotifyURL(v) {
-    if (/^https?:/.test(v)) return v.replace('open.spotify.com/', 'open.spotify.com/embed/').replace('/embed/embed/', '/embed/');
-    return 'https://open.spotify.com/embed/' + v.replace(/^\/+/, '');
+    // Aceita links como https://open.spotify.com/intl-pt/track/ID?si=...  (música, álbum, playlist, podcast…)
+    const m = String(v).match(/(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)/);
+    if (m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
+    return 'https://open.spotify.com/embed/' + String(v).replace(/^\/+/, '');
   }
 
   function construirDia(d) {
@@ -235,12 +237,12 @@
       img.alt = d.legenda || d.titulo || 'Fotografia';
       img.decoding = 'async';
       // Se escreveres o nome sem extensão (ex.: "media/primeira"), tenta .jpg, .jpeg, .png, .webp…
-      const candidatos = /\.[A-Za-z0-9]{2,5}$/.test(src) ? [src] : ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'].map(e => src + e);
+      const candidatos = /\.[A-Za-z0-9]{2,5}$/.test(src) ? [src] : ['.jpg', '.jpeg', '.png', '.webp', '.jfif', '.avif', '.gif', '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF', '.AVIF', '.GIF'].map(e => src + e);
       let k = 0;
       const tentar = () => carregarMedia(candidatos[k]).then(u => { img.src = u; }).catch(proximo);
       const proximo = () => {
         if (++k < candidatos.length) tentar();
-        else { fig.classList.add('entra'); fig.replaceChildren(ficheiroEmFalta(candidatos.length > 1 ? src + '.jpg (ou .png, .jpeg…)' : src)); }
+        else { fig.classList.add('entra'); fig.replaceChildren(ficheiroEmFalta(candidatos.length > 1 ? src + '  (tentei .jpg, .jpeg, .png, .webp, .jfif, .avif, .gif — confirma o nome e a extensão reais, e que está na pasta calendario/media)' : src)); }
       };
       img.onerror = proximo;
       img.onload = () => fig.classList.add('entra');
