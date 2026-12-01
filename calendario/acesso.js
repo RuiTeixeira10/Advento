@@ -8,7 +8,7 @@
   // ✏️ ---------- PERSONALIZA AQUI (isto é público) ----------
   const DEDICATORIA = 'Para ti, com amor';
   const ANO = 2026;
-  const DICA = '';                      // ex.: 'Dica: o nome do nosso primeiro filme' (deixa vazio para não mostrar)
+  const DICA = "";                      // ex.: 'Dica: o nome do nosso primeiro filme' (deixa vazio para não mostrar)
   // Meia-noite de 1 de dezembro em Lisboa (no inverno Lisboa = UTC).
   const ALVO = Date.UTC(ANO, 11, 1, 0, 0, 0);
   // ---------------------------------------------------------
@@ -60,8 +60,19 @@
   /* ------------------------------------------------------------ Cifra */
   const enc = new TextEncoder(), dec = new TextDecoder();
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  // A palavra-passe não distingue maiúsculas/minúsculas nem espaços a mais (mais fácil de escrever no telemóvel).
-  const normalizar = s => s.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  // Aceita a data de várias formas: 27/06, 27-6, 27.06, 2706, 27/06/2022 … tudo dá o mesmo resultado (27/06 ou 27/06/2022).
+  // Qualquer outra coisa: sem maiúsculas nem espaços a mais.
+  const normalizar = s => {
+    s = s.normalize('NFC').trim();
+    const m = s.match(/^(\d{1,2})\s*[\/\-.\s]\s*(\d{1,2})(?:\s*[\/\-.\s]\s*(\d{2}|\d{4}))?$/) ||
+              s.match(/^(\d{2})(\d{2})(\d{2}|\d{4})?$/);
+    if (m) {
+      const p = n => n.padStart(2, '0');
+      const ano = m[3] ? (m[3].length === 2 ? '20' + m[3] : m[3]) : '';
+      return p(m[1]) + '/' + p(m[2]) + (ano ? '/' + ano : '');
+    }
+    return s.replace(/\s+/g, ' ').toLowerCase();
+  };
 
   let cofreP = null;
   function cofre() {
@@ -99,13 +110,12 @@
   function login() {
     mostrar('login');
     const form = $('#form-login'), campo = $('#pw'), erro = $('#erro'), btn = $('#entrar');
-    $('#ver').addEventListener('change', e => { campo.type = e.target.checked ? 'text' : 'password'; });
     setTimeout(() => campo.focus({ preventScroll: true }), 300);
 
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       const pw = campo.value;
-      if (!pw.trim()) { erro.textContent = 'Escreve a palavra-passe 🙂'; return; }
+      if (!pw.trim()) { erro.textContent = 'Escreve a data 🙂'; return; }
       btn.disabled = true; erro.textContent = '';
       btn.textContent = 'A abrir…';
       try {
@@ -114,7 +124,7 @@
         arrancarCalendario(r);
       } catch (e) {
         btn.disabled = false; btn.textContent = 'Abrir o calendário';
-        erro.textContent = e === 'rede' ? 'Não consegui carregar. Tenta outra vez daqui a pouco.' : 'Hmm, não é essa 🙈 Tenta outra vez.';
+        erro.textContent = e === 'rede' ? 'Não consegui carregar. Tenta outra vez daqui a pouco.' : 'Hmm, não é essa data 🙈 Tenta outra vez.';
         form.classList.remove('tremer'); void form.offsetWidth; form.classList.add('tremer');
         campo.select();
       }

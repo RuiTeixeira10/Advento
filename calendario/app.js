@@ -141,21 +141,6 @@
     }
   }
 
-  // Corações que sobem quando se toca nas fotos
-  function coracoes(x, y) {
-    if (reduz) return;
-    const sim = ['❤️', '💖', '✨', '💛'];
-    for (let i = 0; i < 5; i++) {
-      const c = el('span', 'coracao', sim[Math.floor(Math.random() * sim.length)]);
-      c.style.left = (x + (Math.random() * 60 - 30)) + 'px';
-      c.style.top = (y - 10) + 'px';
-      c.style.setProperty('--dx', Math.round(Math.random() * 70 - 35) + 'px');
-      c.style.animationDelay = (i * 0.07).toFixed(2) + 's';
-      document.body.append(c);
-      setTimeout(() => c.remove(), 1700);
-    }
-  }
-
   /* ------------------------------------------------------------ Pop-up */
   const modal = $('#modal'), corpo = $('#modal-corpo'), fitaDia = $('#modal-dia');
   let focoAnterior = null, fecharT;
@@ -211,10 +196,8 @@
   }
 
   function spotifyURL(v) {
-    // Aceita links como https://open.spotify.com/intl-pt/track/ID?si=...  (música, álbum, playlist, podcast…)
-    const m = String(v).match(/(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)/);
-    if (m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
-    return 'https://open.spotify.com/embed/' + String(v).replace(/^\/+/, '');
+    if (/^https?:/.test(v)) return v.replace('open.spotify.com/', 'open.spotify.com/embed/').replace('/embed/embed/', '/embed/');
+    return 'https://open.spotify.com/embed/' + v.replace(/^\/+/, '');
   }
 
   function construirDia(d) {
@@ -223,38 +206,17 @@
     frag.append(el('h2', '', d.titulo || `Dia ${d.dia}`));
 
     const fotos = [].concat(d.foto || []);
-    const efeito = d.efeito === 'polaroids' && fotos.length > 0;     // animação de fotos a "cair" no cartão
-    const pilha = efeito ? el('div', 'pilha') : null;
     fotos.forEach((src, i) => {
-      const fig = el('figure', 'polaroid' + (efeito ? ' queda' : ''));
-      if (efeito) {
-        fig.style.setProperty('--i', i);
-        fig.style.setProperty('--r', ((i % 2 ? 1 : -1) * (2 + (i * 1.3) % 3)).toFixed(1) + 'deg');   // inclinação final
-        fig.style.setProperty('--r0', ((i % 2 ? 1 : -1) * 26) + 'deg');                              // inclinação ao entrar
-        fig.append(el('i', 'fita'));
-      }
+      const fig = el('figure', 'polaroid');
       const img = new Image();
       img.alt = d.legenda || d.titulo || 'Fotografia';
       img.decoding = 'async';
-      // Se escreveres o nome sem extensão (ex.: "media/primeira"), tenta .jpg, .jpeg, .png, .webp…
-      const candidatos = /\.[A-Za-z0-9]{2,5}$/.test(src) ? [src] : ['.jpg', '.jpeg', '.png', '.webp', '.jfif', '.avif', '.gif', '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF', '.AVIF', '.GIF'].map(e => src + e);
-      let k = 0;
-      const tentar = () => carregarMedia(candidatos[k]).then(u => { img.src = u; }).catch(proximo);
-      const proximo = () => {
-        if (++k < candidatos.length) tentar();
-        else { fig.classList.add('entra'); fig.replaceChildren(ficheiroEmFalta(candidatos.length > 1 ? src + '  (tentei .jpg, .jpeg, .png, .webp, .jfif, .avif, .gif — confirma o nome e a extensão reais, e que está na pasta calendario/media)' : src)); }
-      };
-      img.onerror = proximo;
-      img.onload = () => fig.classList.add('entra');
-      tentar();
+      img.onerror = () => fig.replaceChildren(ficheiroEmFalta(src));
+      carregarMedia(src).then(u => { img.src = u; }).catch(() => fig.replaceChildren(ficheiroEmFalta(src)));
       fig.append(img);
       if (d.legenda && i === fotos.length - 1) fig.append(el('figcaption', '', d.legenda));
-      (pilha || frag).append(fig);
+      frag.append(fig);
     });
-    if (pilha) {
-      pilha.addEventListener('pointerdown', e => coracoes(e.clientX, e.clientY));
-      frag.append(pilha);
-    }
 
     if (d.video) {
       const v = document.createElement('video');

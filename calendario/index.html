@@ -36,6 +36,36 @@
   </linearGradient>
 </defs></svg>
 
+<!-- Contador (antes da meia-noite de 1 de dezembro) -->
+<main id="espera" class="pagina espera" hidden>
+  <p class="dedicatoria" data-dedic></p>
+  <h1>Quase lá…</h1>
+  <div class="mini-presente" data-mini aria-hidden="true"></div>
+  <p class="sub">Há uma surpresa a ser preparada para ti.</p>
+  <div class="contador" id="contador" role="timer" aria-live="off">
+    <div class="bloco" data-u="d"><b>--</b><small>dias</small></div>
+    <div class="bloco" data-u="h"><b>--</b><small>horas</small></div>
+    <div class="bloco" data-u="m"><b>--</b><small>min</small></div>
+    <div class="bloco" data-u="s"><b>--</b><small>seg</small></div>
+  </div>
+  <p class="quando">Abre à meia-noite de 1 de dezembro</p>
+</main>
+
+<!-- Login -->
+<main id="login" class="pagina login" hidden>
+  <p class="dedicatoria" data-dedic></p>
+  <h1>Chegou o dia!</h1>
+  <div class="mini-presente" data-mini aria-hidden="true"></div>
+  <p class="sub" id="login-sub">Escreve a nossa data secreta</p>
+  <form id="form-login" class="form-login" autocomplete="off" novalidate>
+    <input id="pw" class="campo" type="text" inputmode="numeric" name="data-secreta" placeholder="dd/mm"
+           autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="12" aria-label="Data secreta (dia e mês)">
+    <button id="entrar" class="btn-ouro" type="submit">Abrir o calendário</button>
+    <p class="erro" id="erro" role="alert"></p>
+    <p class="dica" id="dica"></p>
+  </form>
+</main>
+
 <!-- Calendário -->
 <main id="calendario" class="pagina" hidden>
   <header class="topo">
@@ -64,7 +94,6 @@
 <div id="confete" aria-hidden="true"></div>
 
 <script src="decor.js"></script>
-<script src="conteudo.js"></script>
-<script src="app.js"></script>
+<script src="acesso.js"></script>
 </body>
 </html>
