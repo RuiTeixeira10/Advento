@@ -55,8 +55,9 @@ window.DIAS = [
     spotify: "https://open.spotify.com/intl-pt/track/72glDkqlzShsI2JL4SYUbn?si=5ad31a8919ea48de",
     foto: ["media/primeira", "media/primeira2"],},
 
-  { dia: 2, etiqueta: "Frase do dia", titulo: "Sorte a minha",
-    texto: "Contigo, até uma terça-feira normal parece véspera de Natal." },
+  { dia: 2, etiqueta: "Bilhetinho virtual", titulo: "Sorte a minha",
+    texto: "Daria te a minha vida se ela já não fosse tua.",
+    spotify: "https://open.spotify.com/intl-pt/track/7dwaLGctHzppPAs6qfYZGP?si=3120025384e9419c", },
 
   { dia: 3, etiqueta: "Vale", titulo: "Vale uma noite de filmes",
     texto: "Tu escolhes os filmes de Natal, eu trato da manta, da pipoca e do chocolate quente.\n\nVálido para usares quando quiseres." },
