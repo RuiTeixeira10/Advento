@@ -59,8 +59,10 @@ window.DIAS = [
     texto: "Daria te a minha vida se ela já não fosse tua.",
     spotify: "https://open.spotify.com/intl-pt/track/7dwaLGctHzppPAs6qfYZGP?si=3120025384e9419c", },
 
-  { dia: 3, etiqueta: "Vale", titulo: "Vale uma noite de filmes",
-    texto: "Tu escolhes os filmes de Natal, eu trato da manta, da pipoca e do chocolate quente.\n\nVálido para usares quando quiseres." },
+  { dia: 3, etiqueta: "Audio com bilhetinhoooo",
+    texto: "Chegaste tarde a minha vida,\nmas a tempo para o resto dela.",
+    spotify: "https://open.spotify.com/intl-pt/track/2dX746TbjFX5GEsSHOab9H?si=6aa64988b8e249a7",
+    audio: "media/dia3.mp4" },
 
   { dia: 4, etiqueta: "Memória", titulo: "O nosso momento",
     foto: "media/dia-04.jpg", legenda: "Escreve aqui uma legenda",
