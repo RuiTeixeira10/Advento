@@ -65,7 +65,7 @@ window.DIAS = [
     audio: "media/dia3.mp4" },
 
   { dia: 4, etiqueta: "Memória", titulo: "O nosso momento",
-    foto: "media/dia4.jpeg", legenda: "Escreve aqui uma legenda",
+    foto: "media/dia4.jpeg",
     texto: "Uma das minhas fotos preferidas de nós os dois." },
 
   { dia: 5, etiqueta: "Frase do dia", titulo: "Casa",
